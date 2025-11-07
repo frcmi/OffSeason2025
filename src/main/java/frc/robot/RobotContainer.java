@@ -11,6 +11,9 @@ import frc.robot.subsystems.ExampleSubsystem;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 import edu.wpi.first.wpilibj2.command.button.Trigger;
+import frc.robot.subsystems.IntakeSubsystem;
+import frc.robot.subsystems.PivotSubsystem;
+import frc.robot.subsystems.SlapdownSubsystem;
 
 /**
  * This class is where the bulk of the robot should be declared. Since Command-based is a
@@ -25,6 +28,10 @@ public class RobotContainer {
   // Replace with CommandPS4Controller or CommandJoystick if needed
   private final CommandXboxController m_driverController =
       new CommandXboxController(OperatorConstants.kDriverControllerPort);
+
+  private final IntakeSubsystem m_IntakeSubsystem = new IntakeSubsystem();
+  private final PivotSubsystem m_PivotSubsystem = new PivotSubsystem();
+  private final SlapdownSubsystem m_SlapdownSubsystem = new SlapdownSubsystem();
 
   /** The container for the robot. Contains subsystems, OI devices, and commands. */
   public RobotContainer() {
@@ -48,7 +55,12 @@ public class RobotContainer {
 
     // Schedule `exampleMethodCommand` when the Xbox controller's B button is pressed,
     // cancelling on release.
-    m_driverController.b().whileTrue(m_exampleSubsystem.exampleMethodCommand());
+    //m_driverController.b().whileTrue(m_exampleSubsystem.exampleMethodCommand());
+
+    m_driverController.a().whileTrue(m_IntakeSubsystem.StartMotor());
+    m_driverController.b().onTrue(m_SlapdownSubsystem.changePosition());
+    m_driverController.x().onTrue(m_PivotSubsystem.changeAngle(false));
+    m_driverController.y().onTrue(m_PivotSubsystem.changeAngle(true));
   }
 
   /**

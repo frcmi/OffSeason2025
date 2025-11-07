@@ -16,4 +16,35 @@ public final class Constants {
   public static class OperatorConstants {
     public static final int kDriverControllerPort = 0;
   }
+
+  public static class PivotConstants {
+    public static final int kPivotMotorID = 6;
+    
+    public static final Angle[] kAngles = new Angle[] {
+        Degrees.of(10),
+        Degrees.of(20),
+        Degrees.of(30),
+        Degrees.of(40)
+    };
+  }
+
+  public static class SlapdownConstants {
+      public static final int kSlapdownMotorID = 7;
+
+      public static final Angle kDownPosAngle = Degrees.of(10);
+      public static final Angle kUpPosAngle = Degrees.of(100);
+  }
+
+  public static class ShooterConstants {
+      public static final int kShooterMotorID = 4;
+  }
+
+  public static class IntakeConstants {
+      public static final int kIntakeMotorID = 1;
+  }
+
+  public static class HopperConstants {
+      public static final int kHopperMotor1ID = 500;
+      public static final int kHopperMotor2ID = 501;
+  }
 }
